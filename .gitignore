@@ -7,5 +7,5 @@ dist/
 *.log
 *.tsbuildinfo
 *.pdf
-server/data/
+backend/data/
 coverage/

@@ -14,47 +14,47 @@
 - **MongoDB** `>= 6.x` (local instance, MongoDB Atlas URI, or the built-in `dev:embedded` mode using `mongodb-memory-server`)
 
 ### 1. Environment Configuration
-Reference templates are provided at the root ([`.env.example`](./.env.example)), [`server/.env.example`](./server/.env.example), and [`client/.env.example`](./client/.env.example).
+Reference templates are provided at the root ([`.env.example`](./.env.example)), [`backend/.env.example`](./backend/.env.example), and [`frontend/.env.example`](./frontend/.env.example).
 
 Create the local environment files:
 
 ```bash
 # Backend environment
-cp server/.env.example server/.env
+cp backend/.env.example backend/.env
 
 # Frontend environment
-cp client/.env.example client/.env.local
+cp frontend/.env.example frontend/.env.local
 ```
 
 Key environment variables:
-- `server/.env`: `PORT`, `MONGODB_URI`, `USE_EMBEDDED_MONGO`, `JWT_SECRET`, `JWT_EXPIRES_IN`, `CLIENT_URL`, `SEED_ADMIN_NAME`, `SEED_ADMIN_EMAIL`, `SEED_ADMIN_PASSWORD`
-- `client/.env.local`: `NEXT_PUBLIC_API_URL` (defaults to `http://localhost:5000/api/v1`)
+- `backend/.env`: `PORT`, `MONGODB_URI`, `USE_EMBEDDED_MONGO`, `JWT_SECRET`, `JWT_EXPIRES_IN`, `CLIENT_URL`, `SEED_ADMIN_NAME`, `SEED_ADMIN_EMAIL`, `SEED_ADMIN_PASSWORD`
+- `frontend/.env.local`: `NEXT_PUBLIC_API_URL` (defaults to `http://localhost:5000/api/v1`)
 
 ### 2. Install Dependencies
 
 ```bash
-npm --prefix server install
-npm --prefix client install
+npm --prefix backend install
+npm --prefix frontend install
 ```
 
 ### 3. Seed & Run Backend (Port `5000`)
 
 **Option A — Standard MongoDB / MongoDB Atlas:**
 ```bash
-npm --prefix server run seed
-npm --prefix server run dev
+npm --prefix backend run seed
+npm --prefix backend run dev
 ```
 
 **Option B — Zero-Install Embedded MongoDB (for local evaluation without `mongod`):**
 ```bash
-npm --prefix server run dev:embedded
+npm --prefix backend run dev:embedded
 ```
 *(Automatically starts an isolated MongoDB 7.x engine and seeds 1 Admin user, 12 Doctors, and 36 Patients.)*
 
 ### 4. Run Frontend (Port `3000`)
 
 ```bash
-npm --prefix client run dev
+npm --prefix frontend run dev
 ```
 
 Open **[http://localhost:3000](http://localhost:3000)** and sign in with the seeded administrator account:
@@ -65,14 +65,14 @@ Open **[http://localhost:3000](http://localhost:3000)** and sign in with the see
 
 ```bash
 # Backend typecheck, build, and 10 Vitest + Supertest API integration tests
-npm --prefix server run typecheck
-npm --prefix server run build
-npm --prefix server test
+npm --prefix backend run typecheck
+npm --prefix backend run build
+npm --prefix backend test
 
 # Frontend lint, typecheck, and Next.js production build
-npm --prefix client run lint
-npm --prefix client run typecheck
-npm --prefix client run build
+npm --prefix frontend run lint
+npm --prefix frontend run typecheck
+npm --prefix frontend run build
 ```
 
 ---
@@ -84,7 +84,7 @@ DocTrack enforces a strict separation of concerns between the **Next.js Client A
 ```text
 ┌──────────────────────────────┐        REST / JSON + HttpOnly JWT Cookie        ┌───────────────────────────────────┐
 │   Next.js 15 App Router      │  ────────────────────────────────────────────▶  │   Standalone Express REST API     │
-│   (client/ :3000)            │  ◀────────────────────────────────────────────  │   (server/ :5000)                 │
+│   (frontend/ :3000)          │  ◀────────────────────────────────────────────  │   (backend/ :5000)                │
 │                              │                                                 │                                   │
 │ • Edge middleware.ts guard   │                                                 │ • Helmet + CORS + Rate Limiter    │
 │ • TanStack Query v5 cache    │                                                 │ • Input Sanitizer + Zod Schemas   │
